@@ -5,16 +5,18 @@ Este arquivo orienta o Claude Code ao trabalhar neste repositório. Leia-o por c
 
 O que é este repositório
 
-Material didático do curso "LLM Security: Riscos em Modelos de Linguagem", produzido para a plataforma Alura (cursos em vídeo, formato pré-gravado).
+Material didático do curso "Guardrails e defesas para aplicações de IA: filtragem de output, NeMo Guardrails e Llama Guard", produzido para a plataforma Alura (cursos em vídeo, formato pré-gravado).
 
-Este é o primeiro curso de uma trilha de segurança em sistemas de IA. O tom deve ser introdutório, didático e objetivo — o aluno está aprendendo o assunto agora, do zero. Não assuma conhecimento prévio de segurança em IA.
+É o segundo curso da trilha LLM Security. Nível intermediário: o aluno já viu os ataques (prompt injection, jailbreak, RAG poisoning, abuso de agentes) e agora aprende a defender. Pode assumir o vocabulário do curso 1, mas retome cada ataque em uma frase antes de defendê-lo.
+
+O material do curso 1 (aulas, notas e ementa antiga) foi retirado deste repositório em 2026-12-13; a fonte dele é o repositório `llm-security`.
 
 
 Enunciado oficial do curso
 
-Trilha: LLM Security · Curso 1: LLM Security: riscos em modelos de linguagem.
+Trilha: LLM Security · Curso 2: Guardrails e defesas para aplicações de IA.
 
-Texto completo do enunciado recebido em `EMENTA.md` (não reescrever). Resumo: mapear como LLMs funcionam do ponto de vista de segurança, as superfícies de ataque que introduzem, como o OWASP Top 10 para LLMs organiza esses riscos e as estratégias de mitigação por categoria — o curso que dá vocabulário, estrutura e contexto para toda a trilha.
+Texto completo do enunciado recebido em `EMENTA.md` (não reescrever). Resumo: as cinco camadas de guardrail (input, retrieval, dialog, execution, output rails), a implementação com NeMo Guardrails e Llama Guard e a validação, com novo red teaming, de que as defesas neutralizam os ataques explorados antes na carreira.
 
 
 Papel do autor
@@ -38,34 +40,25 @@ Sempre que houver dúvida de escopo, pergunte antes de produzir em vez de assumi
 
 Estrutura do repositório
 
-llm-security/
+llm-security-guardrails/
 ├── CONTEXT.md           # Este arquivo (contexto do projeto / CLAUDE.md)
+├── EMENTA.md            # Enunciado oficial do curso 2 (não reescrever)
 ├── PPT_CONTEXT.md       # Padrão dos slides (Gamma): aulaN_gamma.md
-├── PROJECT_CONTEXT.md   # Contexto do lab prático (app CredSim)
+├── PLANO_CURSO.md       # Plano das 5 aulas (vídeos, labs, aplicação, decisões em aberto)
+├── PROJECT_CONTEXT.md   # Contexto do lab do curso 1 (CredSim); será substituído pelo da aplicação nova
 ├── ROTEIRO_FALADO_CONTEXT.md  # Padrão do roteiro falado (teleprompter) por aula
-├── EMENTA.md            # Enunciado oficial recebido (OWASP antigo — não reescrever)
-├── introducao.md        # Descritivo geral do curso (visão do aluno) — stub
-├── NOTAS*.md            # Notas de estudo / anotações do autor (não editar)
 ├── README.md            # Readme do repositório
-├── templates/           # Tema Alura (tema-alura-gamma.md), modelo .pptx e assets
-├── aula0/
-│   └── slides/          # Boas-vindas do curso (aula0_gamma.md)
-├── aula1/
-│   ├── slides/          # aulaN_gamma.md (slides Gamma)
-│   ├── pratica/         # Notebooks Jupyter da aula
-│   └── recursos/        # Links, referências, material de apoio (inclui roteiro falado)
-├── aula2/ … aula6/      # (mesma estrutura de slides/pratica/recursos)
+├── aula1/ … aula5/      # Curso 2: slides/ (aulaN_gamma.md), pratica/ (notebooks), recursos/
 └── lab/                 # Laboratório prático
-    ├── app/             # Plataforma CredSim v1: backend FastAPI, labcore, frontend
-    ├── app_v2/          # Plataforma CredSim v2: motor de IA real (mock/local/real, Ollama) — ver PROJECT_CONTEXT.md
-    └── aula1/ … aula6/  # README + notebooks de ataque/defesa por aula
+    ├── app/, app_v2/    # CredSim (curso 1), mantido por ora como referência
+    └── aula1/ … aula6/  # notebooks do curso 1 (referência)
+    A aplicação de laboratório deste curso é NOVA, feita só para ele (decisão de 2026-12-13); ver PLANO_CURSO.md.
 
 Organização do trabalho
 
 
 O repositório é privado.
-Todo o conteúdo é desenvolvido na branch main — um diretório por aula (aula0 a aula6) mais o lab/ (app CredSim). Não há branches por aula.
-A main mantém tudo: CONTEXT.md, os demais docs de contexto, a estrutura das aulas e o lab/.
+Todo o conteúdo é desenvolvido na branch main — um diretório por aula mais o lab/ (app CredSim). Não há branches por aula.
 Confirme que está na main antes de criar arquivos.
 
 
@@ -73,33 +66,39 @@ Confirme que está na main antes de criar arquivos.
 Formato das aulas
 
 
-6 aulas no total.
-Cada aula é um módulo de 1h a 1h20, entregue em vídeos curtos de 8 a 12 minutos (um vídeo pode chegar a ~25 min para não quebrar uma explicação importante) — cerca de 10 a 12 vídeos por aula (~8–9 teóricos + 2–4 de prática). Os vídeos de prática ficam num bloco separado dos de teoria.
+5 aulas no total, ~3h de vídeo no curso.
+Cada aula é um módulo com os vídeos listados na ementa (4 ou 5), cada vídeo com um único assunto e 7 a 20 minutos. O vídeo "Laboratório" é o último de cada aula. Isto substitui, neste curso, o formato do curso 1 (10–12 vídeos de 8–12 min) descrito no PPT_CONTEXT.md.
+No máximo 3 bullets por slide; com 4 ou mais, o slide é dividido em dois, a segunda metade com título próprio.
 Cada aula entrega: slides + material prático.
-Linguagem dos exemplos práticos: Python (notebook Jupyter + a app CredSim em Python/FastAPI).
+Linguagem dos exemplos práticos: Python (notebook Jupyter + a aplicação nova do curso, em Python/FastAPI).
+Guardrails baseados em modelo rodam de verdade no Ollama (llama-guard3:1b como classificador; llama3.2:3b como modelo da aplicação). Todo resultado citado em slide é medido em várias tentativas (k/N), com modelo e versão; nunca "sempre funciona" nem "sempre bloqueia".
 
 
 
-Ementa do curso
+Ferramentas (estado verificado em 2026-12-13)
 
-6 aulas — tópicos e objetivos de aprendizagem completos em `EMENTA.md` (não reescrever). O conteúdo/slides seguem essa estrutura à risca, com uma única divergência consciente:
+- NeMo Guardrails (NVIDIA, open source): doc oficial na versão 0.25.0; os cinco tipos de rail da ementa (input, retrieval, dialog, execution, output) são os da documentação dele.
+- Llama Guard: a versão mais recente é a 4 (12B, 14 categorias S1–S14 da taxonomia MLCommons, S14 = abuso de interpretador de código). No Ollama existe o llama-guard3 (1b e 8b, 13 categorias S1–S13). O lab usa llama-guard3:1b; os slides dizem isso.
+- Guardrails AI: a distribuição pelo Hub e a inferência hospedada foram encerradas em agosto de 2026; os validadores agora são pacotes no PyPI (namespace `guardrails_ai`). Em maio de 2026 uma versão maliciosa (guardrails-ai 0.10.1) foi publicada no PyPI: fixe a versão.
 
-Nota sobre versões do OWASP (Aula 2). O enunciado oficial (EMENTA.md) reproduz a versão antiga do OWASP Top 10 para LLMs (ex.: LLM02 Insecure Output Handling, LLM04 Model DoS, LLM05 Supply Chain Vulnerabilities, Insecure Plugin Design, Overreliance, Model Theft). O curso e os slides usam sempre o OWASP Top 10 for LLMs 2025:
+
+Nota sobre o OWASP
+
+O curso e os slides usam sempre o OWASP Top 10 for LLMs 2025:
 - LLM01 Prompt Injection · LLM02 Sensitive Information Disclosure · LLM03 Supply Chain · LLM04 Data and Model Poisoning · LLM05 Improper Output Handling
 - LLM06 Excessive Agency · LLM07 System Prompt Leakage · LLM08 Vector and Embedding Weaknesses · LLM09 Misinformation · LLM10 Unbounded Consumption
-O texto oficial da ementa não deve ser reescrito — ementa = enunciado oficial recebido; slides/conteúdo = versão 2025 atual.
 
 
 
 Diretrizes de conteúdo
 
 
-Didático antes de exaustivo. É um curso de entrada. Prefira clareza a profundidade excessiva.
+Didático antes de exaustivo. Curso intermediário, mas o primeiro contato do aluno com ferramentas de guardrail: prefira clareza a profundidade excessiva.
 Exemplos concretos. A Alura valoriza exemplos práticos ao longo das aulas. Use casos reais quando possível.
 Sem matemática pesada. O público é técnico, mas o foco é segurança, não machine learning teórico.
 Português do Brasil. Termos técnicos consagrados (prompt injection, RAG, guardrails) podem ficar em inglês.
 Segurança defensiva. O material ensina a identificar e mitigar riscos. Demonstrações de ataque servem ao entendimento defensivo e devem vir acompanhadas da mitigação correspondente.
-OWASP sempre 2025. Slides e conteúdo usam a lista OWASP Top 10 for LLMs 2025 (ver nota na Aula 2 da ementa). Nos slides, nunca chamar o OWASP Top 10 de "framework" — é um documento de conscientização; a palavra "framework" só é aceitável no texto oficial da ementa.
+OWASP sempre 2025. Slides e conteúdo usam a lista OWASP Top 10 for LLMs 2025 (ver a nota sobre o OWASP acima). Nos slides, nunca chamar o OWASP Top 10 de "framework" — é um documento de conscientização; a palavra "framework" só é aceitável no texto oficial da ementa.
 Sem emoji nos slides. O texto dos slides (títulos e bullets) e os notebooks não usam caracteres de imagem (emoji). Ganchos de segurança usam o marcador textual "Segurança:" no lugar do cadeado. Símbolos tipográficos (×, ≠, →, ·) são permitidos. Detalhes de formato em PPT_CONTEXT.md.
 
 
@@ -110,7 +109,6 @@ Convenções de trabalho
 Confirme que está na branch main antes de criar arquivos.
 Não avance para outras aulas sem o autor pedir.
 Antes de gerar código prático, confirme a linguagem e as dependências.
-Mantenha o introducao.md como o documento de visão do aluno; mudanças estruturais relevantes devem ser refletidas nele.
-Nunca modifique arquivos de notas (NOTAS.md, NOTAS1.md e quaisquer NOTAS*.md / anotações do autor) sem ordem expressa do autor. São documentos pessoais de estudo; o Claude só os edita mediante pedido explícito — nem deve propor edição automática deles.
+Nunca modifique arquivos de notas (NOTAS*.md / anotações do autor) sem ordem expressa do autor. São documentos pessoais de estudo; o Claude só os edita mediante pedido explícito — nem deve propor edição automática deles.
 Faça commits pequenos e descritivos, em português, descrevendo o que foi produzido (ex.: aula1: adiciona slides de introdução a transformers).
 Abra sempre novas solicitações em threads/agentes diferentes: quando houver várias solicitações independentes (ex.: lista de itens a verificar/implementar), trate cada uma em paralelo (Agent tool), não sequencialmente na mesma linha de raciocínio. Testes de backend e de frontend rodam sempre em thread própria, nunca um atrás do outro no mesmo comando.

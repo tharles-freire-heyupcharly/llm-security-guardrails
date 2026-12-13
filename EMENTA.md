@@ -1,97 +1,149 @@
-Trilha: LLM Security
-Curso 1: LLM Security: riscos em modelos de linguagem
-Modelos de linguagem de grande escala estão sendo integrados a produtos, pipelines
-corporativos e infraestruturas críticas em uma velocidade que está superando a
-capacidade de avaliação de risco das organizações. Sistemas de IA que respondem a
-clientes, que acessam bancos de dados, que executam ações em nome de usuários e que
-processam documentos internos confidenciais já são realidade em empresas de todos os
-tamanhos. E com eles chegam vetores de ataque completamente novos que os frameworks
-tradicionais de segurança não foram projetados para cobrir.
-Este curso constrói o mapa de ameaças que orienta toda a trilha. Você vai entender como
-LLMs funcionam do ponto de vista de segurança, quais são as superfícies de ataque que
-eles introduzem, como o OWASP Top 10 para LLMs organiza esses riscos e quais são as
-estratégias de defesa e mitigação para cada categoria. É o curso que dá vocabulário,
-estrutura e contexto para tudo que vem a seguir.
-Objetivos de aprendizagem
-• Compreender como LLMs funcionam internamente no nível necessário para avaliar
-seus riscos de segurança
-• Identificar as principais superfícies de ataque introduzidas por sistemas baseados
-em LLMs em ambientes corporativos
-• Aplicar o OWASP Top 10 para LLMs como framework de referência para avaliação de
-risco em aplicações de IA
-• Reconhecer os riscos específicos de arquiteturas com agentes, RAG e integração de
-ferramentas externas
-• Descrever as principais estratégias de mitigação para cada categoria de risco em
-LLMs
-• Avaliar a postura de segurança de uma aplicação baseada em LLM usando critérios
-estruturados
-Aula 1: Como LLMs funcionam e por que isso importa para segurança
-• Transformers, tokens e geração de texto: o que o profissional de segurança precisa
-entender sem precisar de matemática avançada
-• O papel do treinamento, do fine-tuning e do RLHF na formação do comportamento
-do modelo
-• System prompts, user prompts e contexto: como a entrada moldura o que o modelo
-responde
-• Por que LLMs não têm memória persistente e o que isso significa para a segurança
-• Modelos proprietários vs. modelos open source: diferenças de superfície de ataque
-• A cadeia de dependências de um sistema baseado em LLM: modelo, orquestração,
-ferramentas e dados
-Aula 2: OWASP Top 10 para LLMs
-• Por que o OWASP criou um Top 10 específico para LLMs e como usá-lo
-• LLM01: Prompt Injection, a ameaça mais prevalente e suas variações
-• LLM02: Insecure Output Handling, quando a saída do modelo chega a sistemas que
-a executam
-• LLM03: Training Data Poisoning, manipulando o comportamento via dados de
-treinamento
-• LLM04: Model Denial of Service, exaurindo recursos com entradas especialmente
-elaboradas
-• LLM05: Supply Chain Vulnerabilities, os riscos dos componentes que cercam o
-modelo
-• LLM06 ao LLM10: Sensitive Information Disclosure, Insecure Plugin Design,
-Excessive Agency, Overreliance e Model Theft
-Aula 3: Superfícies de ataque em arquiteturas com LLMs
-• Aplicações de chat: a superfície mais simples e ainda assim cheia de vetores
-exploráveis
-• RAG (Retrieval Augmented Generation): riscos de envenenamento de base de
-conhecimento e exfiltração via recuperação
-• Agentes com ferramentas: quando o LLM pode executar ações no mundo e o que
-isso significa para o perímetro de segurança
-• Multi-agent systems: como a confiança entre agentes cria cadeias de
-comprometimento
-• LLMs em pipelines de código: modelos que geram ou revisam código e os riscos de
-execução
-• APIs de LLM expostas: autenticação, autorização e rate limiting em endpoints de IA
-Aula 4: Riscos de dados e privacidade em sistemas de LLM
-• Memorização de dados de treinamento: como modelos podem vazar informações
-do conjunto de dados original
-• Exfiltração de dados via interação com o modelo: extraindo informações que não
-deveriam estar acessíveis
-• Riscos de privacidade em RAG: quando os documentos recuperados contêm dados
-sensíveis de outros usuários
-• Dados enviados a APIs externas de LLM: o que acontece com os prompts e como
-proteger dados sensíveis
-• LGPD e IA: as implicações regulatórias do processamento de dados pessoais por
-modelos de linguagem
-• Avaliando a política de uso de dados dos principais provedores de LLM
-Aula 5: Mitigações e controles de segurança para LLMs
-• Defesa em profundidade para sistemas de LLM: controles em cada camada da
-arquitetura
-• Input validation e sanitização de prompts: o que funciona e o que não funciona
-• Output validation: verificando a saída do modelo antes de usá-la em sistemas
-downstream
-• Princípio do menor privilégio para agentes: limitando o que o modelo pode fazer e
-acessar
-• Guardrails: ferramentas e técnicas para restringir o comportamento do modelo em
-produção
-• Monitoramento de sistemas de LLM em produção: o que registrar e o que alertar
-Aula 6: Avaliando a segurança de uma aplicação de LLM
-• Framework de avaliação de segurança para aplicações de LLM: o que olhar e como
-estruturar a análise
-• Threat modeling para sistemas de IA: adaptando o STRIDE para o contexto de LLMs
-• Revisão de arquitetura de segurança: checklist por componente
-• Documentando riscos e recomendações para equipes que desenvolvem ou operam
-sistemas de LLM
-• Como apresentar riscos de LLM para stakeholders não técnicos: linguagem, impacto
-de negócio e priorização
-• Laboratório: conduzindo uma avaliação estruturada de segurança sobre uma
-aplicação de LLM fictícia
+# Ementa oficial — Curso 2 da trilha LLM Security
+
+> Enunciado recebido em 2026-12-13, transcrito sem alterações (só a formatação em Markdown).
+> Não reescrever. Divergências conscientes ficam registradas no `CONTEXT.md`.
+
+# Guardrails e defesas para aplicações de IA: filtragem de output, NeMo Guardrails e Llama Guard
+
+Alura · Cibersegurança
+
+Depois de explorar prompt injection, jailbreak, RAG poisoning e abuso de agentes, este
+curso ensina a defender: as cinco camadas de guardrail (input, retrieval, dialog,
+execution, output rails), a implementação prática com NeMo Guardrails (orquestração
+open source da NVIDIA) e Llama Guard (modelo de classificação de conteúdo inseguro),
+fechando com a validação de que as defesas implementadas realmente neutralizam os
+ataques explorados anteriormente na carreira.
+
+## Informações gerais
+
+- Nível: Intermediário
+- Subcategoria: IA para cibersegurança
+- Carga horária estimada: ~3h de vídeo
+
+## Como ler esta ementa
+
+Cada Aula deste curso é um módulo: um bloco temático que reúne vários vídeos.
+Uma aula não é um vídeo único.
+
+Dentro de cada aula, a seção Vídeos dessa aula lista os vídeos a gravar. Cada item
+numerado é um vídeo separado, com um único assunto e duração-alvo de 7 a 20
+minutos. Os itens rotulados como "Laboratório" também são vídeos.
+
+## Objetivos de aprendizagem
+
+- Explicar as cinco camadas de guardrail de um sistema de IA (input, retrieval, dialog,
+  execution, output rails)
+- Diferenciar guardrails determinísticos (regras/regex) de guardrails baseados em
+  modelo
+- Implementar NeMo Guardrails com Colang para validar entrada e saída de um LLM
+- Integrar Llama Guard como camada de classificação de conteúdo inseguro
+- Customizar a taxonomia de risco de um classificador de conteúdo para o domínio da
+  aplicação
+- Mitigar prompt injection e tool abuse com least-privilege, isolamento de conteúdo e
+  aprovação humana
+- Avaliar o trade-off entre segurança e experiência do usuário ao ajustar guardrails
+- Validar a robustez de defesas implementadas com um novo ciclo de red teaming
+
+## Habilidades desenvolvidas
+
+- Defesa em profundidade para sistemas de IA
+- NeMo Guardrails
+- Llama Guard
+- Mitigação de prompt injection e tool abuse
+- Isolamento de conteúdo não confiável (sandwich prompting)
+- Avaliação de trade-off entre segurança e experiência do usuário
+
+## Aula 1: Defesa em profundidade para sistemas de IA
+
+Estabelece o modelo de camadas que sustenta toda defesa real de sistemas de IA.
+
+Vídeos dessa aula
+
+1. As cinco camadas de guardrail — Apresenta as cinco camadas de guardrail de um
+   sistema de IA: input rails, retrieval rails, dialog rails, execution rails e output rails.
+2. Por que uma camada isolada não basta — Explica por que nenhuma camada de
+   guardrail sozinha é suficiente, e como as camadas se complementam numa defesa
+   real.
+3. Guardrails determinísticos x baseados em modelo — Compara guardrails
+   determinísticos (regras e regex) com guardrails baseados em modelo
+   (classificadores), e quando usar cada abordagem.
+4. Panorama de mercado: NeMo, Llama Guard, Guardrails AI — Apresenta as
+   ferramentas de referência do mercado para implementação de guardrails: NeMo
+   Guardrails, Llama Guard e Guardrails AI.
+5. Laboratório: mapeando as camadas de defesa — Mapeia as camadas de defesa
+   necessárias para a aplicação de laboratório usada ao longo da carreira.
+
+## Aula 2: NeMo Guardrails: orquestrando regras programáveis
+
+Introduz o toolkit open source de referência para orquestração de guardrails.
+
+Vídeos dessa aula
+
+1. Configurando NeMo Guardrails para entrada e saída — Configura o NeMo Guardrails
+   para validar tanto a entrada quanto a saída de um LLM dentro de uma aplicação.
+2. Colang: definindo fluxos de conversa seguros — Ensina Colang, a linguagem usada
+   pelo NeMo Guardrails para definir fluxos de conversa seguros.
+3. Rails de tópico contra fuga de escopo — Define rails de tópico que impedem o
+   modelo de sair do escopo previsto da aplicação.
+4. Testando rails com casos de borda — Testa os rails configurados contra casos de
+   borda antes de considerar a defesa pronta para produção.
+5. Laboratório: NeMo Guardrails contra ataque já explorado — Implementa NeMo
+   Guardrails na aplicação de laboratório e testa a defesa contra um ataque já explorado
+   em curso anterior da carreira.
+
+## Aula 3: Llama Guard: classificação de conteúdo inseguro
+
+Cobre o modelo de classificação que complementa a orquestração do NeMo.
+
+Vídeos dessa aula
+
+1. Llama Guard: classificação de hazard input/output — Apresenta o Llama Guard
+   como modelo de classificação de conteúdo inseguro (hazard) de entrada e saída, e
+   como combiná-lo ao NeMo Guardrails.
+2. Taxonomia de risco do Llama Guard — Explica a taxonomia de categorias de risco do
+   Llama Guard e como customizá-la para o domínio específico da aplicação.
+3. Trade-off de latência e custo de classificação — Discute o trade-off de latência e
+   custo ao adicionar uma camada de classificação por modelo ao pipeline.
+4. Combinando Llama Guard e NeMo sem duplicar checagem — Ensina a combinar
+   Llama Guard e NeMo Guardrails no mesmo pipeline evitando checagens redundantes.
+5. Laboratório: integrando Llama Guard na aplicação — Integra Llama Guard como
+   camada de classificação de conteúdo na aplicação de laboratório da carreira.
+
+## Aula 4: Mitigando prompt injection e tool abuse na prática
+
+Aplica defesa específica contra os ataques já explorados anteriormente na carreira.
+
+Vídeos dessa aula
+
+1. Least-privilege e aprovação humana contra excessive agency — Revisita o conceito
+   de excessive agency e ensina a aplicar least-privilege tooling e aprovação humana
+   para ações de alto risco.
+2. Filtragem contra técnicas de jailbreak vistas antes — Implementa filtragem de
+   input/output específica contra as técnicas de jailbreak exploradas em cursos
+   anteriores da carreira.
+3. Isolamento de conteúdo externo não confiável — Ensina isolamento de conteúdo
+   externo com sandwich prompting e delimitação explícita de fontes não confiáveis.
+4. Documentando qual defesa neutraliza qual ataque — Documenta a relação entre
+   cada camada de defesa implementada e a técnica de ataque que ela neutraliza,
+   justificando a escolha de controles.
+5. Laboratório: mitigando a cadeia de ataque explorada — Aplica mitigação específica
+   contra a cadeia de ataque explorada no curso de jailbreaking e RAG poisoning, e
+   valida que ela deixou de funcionar.
+
+## Aula 5: Consolidando: aplicação de IA com defesa em profundidade
+
+Fecha o curso validando a robustez de tudo que foi implementado.
+
+Vídeos dessa aula
+
+1. Validando a robustez com novo red teaming — Executa um novo ciclo de teste de
+   red teaming para validar a robustez das defesas implementadas ao longo do curso.
+2. Trade-off entre segurança e experiência do usuário — Mede o trade-off entre
+   segurança e experiência do usuário, considerando os falsos positivos gerados pelos
+   guardrails.
+3. Documentando as defesas para o próximo curso — Documenta as defesas
+   implementadas na aplicação de laboratório, preparando a entrega para o curso de
+   governança e MLSecOps que fecha o Nível.
+4. Laboratório: defesa em profundidade e revalidação — Implementa a defesa em
+   profundidade completa na aplicação de laboratório e revalida com garak/PyRIT que os
+   ataques explorados anteriormente agora falham.
