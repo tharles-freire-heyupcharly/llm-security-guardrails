@@ -19,23 +19,22 @@ Leia antes de qualquer tarefa, nesta ordem:
 - **Antes de editar um deck no Gamma**, exporte-o e compare com o arquivo local: o autor edita direto no Gamma.
 - Não avance para outra aula sem o autor pedir; em dúvida de escopo, pergunte.
 
-## Estado em 2026-12-13 (passagem de bastão)
+## Estado em 2026-12-13
 
-Este repositório começou como cópia do `llm-security` e foi limpo: saíram as aulas, as notas e a ementa do
-curso 1 e todo o CredSim (continuam no `llm-security`). Commits locais `590b961` e `57a5620` **ainda não
-enviados** ao GitHub (`git push` quando o autor pedir).
+Este repositório começou como cópia do `llm-security` e foi limpo (aulas, notas, ementa do curso 1 e CredSim
+continuam no `llm-security`). Tudo até `ff2f20f` já está no GitHub.
 
-Decidido pelo autor:
-- Primeiro planejar o curso todo (feito: `PLANO_CURSO.md`, aguardando revisão), depois os slides, uma aula por vez.
-- A aplicação de laboratório é **nova, só deste curso** (não o CredSim).
+Decidido pelo autor (2026-12-13):
+- A aplicação de laboratório é **nova, só deste curso**: **seguradora fictícia**, nome provisório **SeguraLab**.
+- O "curso de jailbreaking e RAG poisoning" da ementa não existe para este curso: a aplicação traz os próprios ataques.
+- **Slides da Aula 1 antes da aplicação.** Rascunho em `aula1/slides/aula1_gamma.md`, aguardando revisão do autor;
+  os slides do laboratório (vídeo 5) têm k/N marcados como PENDENTE até o SeguraLab existir.
 
-Esperando resposta do autor (seção 6 do plano):
-1. Domínio da aplicação: seguradora fictícia (proposta) ou crédito, como o CredSim.
-2. Se o "curso de jailbreaking e RAG poisoning" citado na ementa existe e quais ataques ele usou.
-3. Se a aplicação (com os ataques medidos) pode ser construída antes dos slides da Aula 1.
+Em aberto: confirmar o nome SeguraLab; Colang 1.0 ou 2.x (Aula 2); tema do Gamma (`templates/tema-alura-gamma.md`
+não está no repositório).
 
 Ambiente:
 - Ollama 0.40.14 em contêiner (`llm-security-guardrails-ollama-1`, porta 11434) com `llama3.2:3b` e
   `llama-guard3:1b`. Nesta máquina o comando é `docker-compose` (com hífen); `docker compose` não existe.
-- `experimentos/aula1_regex_x_llamaguard.py` reproduz a tabela da seção 4 do plano (usa a regex do CredSim
-  em `~/work/llm-security`).
+- `experimentos/aula1_regex_x_llamaguard_seguradora.py` reproduz a tabela da seção 4 do plano (e do vídeo 3).
+  O `aula1_regex_x_llamaguard.py` é a medição anterior, com os pedidos de crédito e a regex do CredSim.
