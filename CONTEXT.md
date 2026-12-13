@@ -41,7 +41,9 @@ Sempre que houver dúvida de escopo, pergunte antes de produzir em vez de assumi
 Estrutura do repositório
 
 llm-security-guardrails/
-├── CONTEXT.md           # Este arquivo (contexto do projeto / CLAUDE.md)
+├── CLAUDE.md            # Ponto de entrada do Claude Code: ordem de leitura, preferências e estado atual
+├── CONTEXT.md           # Este arquivo (contexto do projeto)
+├── experimentos/        # Medições avulsas que alimentam o plano e os slides
 ├── EMENTA.md            # Enunciado oficial do curso 2 (não reescrever)
 ├── PPT_CONTEXT.md       # Padrão dos slides (Gamma): aulaN_gamma.md
 ├── PLANO_CURSO.md       # Plano das 5 aulas (vídeos, labs, aplicação, decisões em aberto)
