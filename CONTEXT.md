@@ -45,20 +45,18 @@ llm-security-guardrails/
 ├── EMENTA.md            # Enunciado oficial do curso 2 (não reescrever)
 ├── PPT_CONTEXT.md       # Padrão dos slides (Gamma): aulaN_gamma.md
 ├── PLANO_CURSO.md       # Plano das 5 aulas (vídeos, labs, aplicação, decisões em aberto)
-├── PROJECT_CONTEXT.md   # Contexto do lab do curso 1 (CredSim); será substituído pelo da aplicação nova
 ├── ROTEIRO_FALADO_CONTEXT.md  # Padrão do roteiro falado (teleprompter) por aula
 ├── README.md            # Readme do repositório
 ├── aula1/ … aula5/      # Curso 2: slides/ (aulaN_gamma.md), pratica/ (notebooks), recursos/
-└── lab/                 # Laboratório prático
-    ├── app/, app_v2/    # CredSim (curso 1), mantido por ora como referência
-    └── aula1/ … aula6/  # notebooks do curso 1 (referência)
-    A aplicação de laboratório deste curso é NOVA, feita só para ele (decisão de 2026-12-13); ver PLANO_CURSO.md.
+├── docker-compose.yml   # Ollama (e, quando existir, a aplicação de laboratório)
+└── lab/                 # (a criar) aplicação de laboratório NOVA, só deste curso; ver PLANO_CURSO.md
+    O CredSim do curso 1 foi retirado em 2026-12-13 (continua no repositório llm-security).
 
 Organização do trabalho
 
 
 O repositório é privado.
-Todo o conteúdo é desenvolvido na branch main — um diretório por aula mais o lab/ (app CredSim). Não há branches por aula.
+Todo o conteúdo é desenvolvido na branch main — um diretório por aula mais o lab/ (aplicação de laboratório). Não há branches por aula.
 Confirme que está na main antes de criar arquivos.
 
 

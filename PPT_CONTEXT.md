@@ -2,7 +2,7 @@
 
 > **Fonte de verdade = texto.** Por aula: `aulaN/slides/aulaN_gamma.md` (slides).
 > **Saída = Gamma.app** (tema Alura).
-> Complementa `CONTEXT.md` (curso) e `PROJECT_CONTEXT.md` (lab CredSim).
+> Complementa `CONTEXT.md` (curso) e `PLANO_CURSO.md` (aulas e aplicação de laboratório).
 
 ---
 
@@ -22,7 +22,7 @@ Deck **agrupado por vídeo** (marcadores `<!-- ═══ VÍDEO N … ═══ 
 | Bloco | O que entra | Vídeos |
 |---|---|---|
 | teórico | abertura/agenda + tópicos da ementa (**1 tópico ≈ 1 vídeo**), cada um com gancho de segurança (marcador **Segurança:**) | ~8–9 |
-| **prático** *(separado)* | **um exemplo por vídeo**: objetivo → passos → o que observar/lição; roda no notebook e/ou no **CredSim** (negativo/vulnerável + positivo/mitigado) | ~2–4 |
+| **prático** *(separado)* | **um exemplo por vídeo**: objetivo → passos → o que observar/lição; roda no notebook e/ou na **aplicação de laboratório** (negativo/vulnerável + positivo/mitigado) | ~2–4 |
 | conclusão | síntese + gancho para a próxima aula | 1 |
 
 > **Vídeos de prática ficam num bloco à parte, separados do teórico** (mesmo arquivo, marcados; `secao=prática`).
@@ -45,7 +45,7 @@ Deck **agrupado por vídeo** (marcadores `<!-- ═══ VÍDEO N … ═══ 
 
 ## 7. Checklist por aula
 - [ ] Bloco **teórico** (abertura + tópicos + conclusão) e bloco **prático separado**; cada tópico com gancho de segurança (**Segurança:**) + exemplo.
-- [ ] Prática: **um exemplo por vídeo**, referenciando o notebook e/ou a CredSim (negativo + positivo).
+- [ ] Prática: **um exemplo por vídeo**, referenciando o notebook e/ou a aplicação de laboratório (negativo + positivo).
 - [ ] Diagramas **nativos do Gamma (sem ASCII)**; **sem emoji no texto** (marcador textual `Segurança:`); safe zone da facecam respeitada.
 - [ ] OWASP **2025**; sem "framework"; sem forward-reference.
 

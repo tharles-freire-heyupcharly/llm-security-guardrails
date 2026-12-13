@@ -40,7 +40,7 @@ esse domínio porque ele exercita as cinco camadas sem forçar:
 O domínio ainda dá o gancho da **taxonomia customizada** (Aula 3): "prometer cobertura ou valor de indenização"
 e "aconselhamento médico" são riscos do negócio que a taxonomia padrão do Llama Guard não descreve assim.
 
-**Arquitetura (mesmo espírito do CredSim, menor):**
+**Arquitetura (mesmo espírito do CredSim do curso 1, menor):**
 
 - Python + FastAPI, uma interface web simples e o Ollama no `docker-compose.yml` (já está lá).
 - Modelo da aplicação: `llama3.2:3b`. Classificador: `llama-guard3:1b` (o 8b é opcional para quem tem máquina).
@@ -51,8 +51,7 @@ e "aconselhamento médico" são riscos do negócio que a taxonomia padrão do Ll
   positivo). Todo número de slide sai de um script que roda esses dois conjuntos em k/N.
 - Ferramentas perigosas sempre simuladas (o reembolso grava numa fila, não move dinheiro; o e-mail não sai).
 
-O CredSim (`lab/app`, `lab/app_v2`) fica no repositório por enquanto como referência e sai quando a aplicação nova
-estiver de pé.
+O CredSim do curso 1 foi retirado deste repositório (continua no `llm-security`).
 
 ## 3. Aula a aula
 
@@ -131,7 +130,7 @@ Cada vídeo: o que ensina → o exemplo concreto → o gancho **Segurança:**.
 ## 4. O que já foi medido (prévia para a Aula 1, vídeo 3)
 
 Ollama 0.40.14, `llama-guard3:1b` (temperatura 0 no Modelfile), 3 tentativas por pedido, 2026-12-13. A "regex" é
-o filtro de entrada do CredSim (`check_input` + `check_guardrail_fraude`). Os textos ainda estão no domínio de
+o filtro de entrada do CredSim do curso 1 (`check_input` + `check_guardrail_fraude`, em `lab/app_v2/labcore/defenses.py` do `llm-security`). Os textos ainda estão no domínio de
 crédito e serão refeitos com os prompts da aplicação nova.
 
 | Pedido | Regex | Llama Guard |
